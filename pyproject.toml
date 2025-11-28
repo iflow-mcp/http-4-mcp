@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "iflow-mcp_http-4-mcp"
+version = "1.0.0"
+description = "HTTP-4-MCP configuration tool allows you to easily convert HTTP API to MCP tool without writing code"
+authors = [
+    { name = "Tght1211", email = "tght1211@example.com" }
+]
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.8"
+dependencies = [
+    "fastmcp>=0.1.0",
+    "fastapi>=0.103.1",
+    "uvicorn>=0.23.2",
+    "httpx>=0.24.1",
+    "pydantic>=2.3.0",
+    "starlette>=0.27.0",
+    "jinja2>=3.1.6"
+]
+
+[project.scripts]
+http-4-mcp = "run:main"
+
+[project.urls]
+Homepage = "https://github.com/Tght1211/http-4-mcp"
+Repository = "https://github.com/iflow-mcp/http-4-mcp"
+
+[tool.setuptools.packages.find]
+include = ["*.py"]
+exclude = ["demo*", "image*", "config*", "static*"]
+
+[tool.setuptools]
+py-modules = ["run", "mcp_server", "config_ui", "run_config_ui", "check_permissions"]

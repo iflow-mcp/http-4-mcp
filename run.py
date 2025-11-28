@@ -4,6 +4,7 @@
 import os
 import sys
 import argparse
+import asyncio
 from mcp_server import HttpMcpServer
 
 def main():
@@ -12,6 +13,7 @@ def main():
     parser.add_argument('--port', type=int, help='Server port')
     parser.add_argument('--config', default='config/config.json', help='Global config file path')
     parser.add_argument('--apis', default='config/apis.json', help='API config file path')
+    parser.add_argument('--transport', choices=['stdio', 'sse'], default='sse', help='Transport protocol')
     
     args = parser.parse_args()
     
@@ -22,7 +24,11 @@ def main():
     
     # Create and start the server
     server = HttpMcpServer(config_path=args.config, apis_path=args.apis)
-    server.run(host=args.host, port=args.port)
+    
+    if args.transport == 'stdio':
+        asyncio.run(server.run_stdio())
+    else:
+        server.run(host=args.host, port=args.port)
 
 if __name__ == "__main__":
     main() 

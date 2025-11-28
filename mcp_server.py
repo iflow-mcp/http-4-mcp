@@ -301,6 +301,18 @@ class HttpMcpServer:
         
         return app
     
+    async def run_stdio(self):
+        """Run server with stdio transport"""
+        from mcp.server.stdio import stdio_server
+        
+        logger.info("Starting HTTP-4-MCP middleware server with stdio transport")
+        async with stdio_server() as (read_stream, write_stream):
+            await self.mcp._mcp_server.run(
+                read_stream,
+                write_stream,
+                self.mcp._mcp_server.create_initialization_options(),
+            )
+    
     def run(self, host=None, port=None):
         host = host or self.config.get("host", "0.0.0.0")
         port = port or self.config.get("port", 8000)
